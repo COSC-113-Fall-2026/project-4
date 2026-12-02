@@ -1,3 +1,3 @@
 public abstract class StudentClub {
-    public abstract void addMember(Student student);
+    public abstract void addMember(clubMember clubMember);
 }
