@@ -1,7 +1,12 @@
-package project4;
-
 public abstract class ClubMeeting {
-    public abstract void recordAttendance(Student student);
+    public void recordAttendance(Student student){
+
+    }
 }
-class Student { }
-class FacultyMember { }
+class Student {
+    String name;
+    String year;
+    int ID;
+}
+class FacultyMember {}
+
