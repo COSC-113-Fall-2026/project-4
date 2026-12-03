@@ -30,18 +30,6 @@ class clubOfficer extends clubMember{
 
     }
 }
-public class SystemAdmin  {
-    int ID;
-    String name;
-    String club;
-
-    public SystemAdmin(String name, String club,int) {
-        this.ID = ID;
-        this.name = name;
-        this.club = club;
-
-    }
-}
 class facultyMentor {
     String name;
     String department;
