@@ -61,14 +61,14 @@ class animeClub extends Clubs {
 class clubActivities extends Clubs {
     public String devWorkshops;
     public String training;
-    public String GuestLectures;
+    public String guestLectures;
     public String devActivities;
     public String studentOrg;
 
-    public clubActivities(String members,String schedule,String location,String mentor){
+    public clubActivities(String devWorkshops,String training,String guestLectures,String devActivities,String studentOrg){
         this.devWorkshops=devWorkshops;
         this.training=training;
-        this.GuestLectures=GuestLectures;
+        this.guestLectures=guestLectures;
         this.devActivities=devActivities;
         this.studentOrg=studentOrg;
 
