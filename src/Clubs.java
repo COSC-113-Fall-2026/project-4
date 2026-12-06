@@ -1,7 +1,22 @@
+import java.util.Scanner;
 public class Clubs {
+
+    String name;
+    String location;
+    String members;
+
+    public Clubs(String name, String location, String members){
+        this.name = name;
+        this.location = location;
+        this.members = members;
+        FileInput.Members(members);
+    }
+  
     public void clubInfo(String name,String members,String schedule,String mentor,String location){
     }
+
 }
+
 class chessClub extends Clubs {
     public String members;
     public String schedule;

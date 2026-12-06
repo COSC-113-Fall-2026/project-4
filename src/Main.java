@@ -1,6 +1,9 @@
 public class Main {
-    public static void main(String[] args) {
-        System.out.println("University Student Club and Activity Management System starter application");
-        System.out.println("Implement the project workflow here.");
+    public static void main(String[] args){
+
+        //FileInput.Members("C:\\Users\\user1\\Downloads\\Members.txt.txt");
+        Clubs art = new Clubs("Art", "Studio","C:\\Users\\user1\\Downloads\\Members.txt.txt" );
+        System.out.println(art.members);
+
     }
 }

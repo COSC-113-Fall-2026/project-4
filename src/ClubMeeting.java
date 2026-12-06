@@ -1,3 +1,5 @@
+public class ClubMeeting {
+}
 public abstract class ClubMeeting {
     public void recordAttendance(clubMember clubMember){
 
