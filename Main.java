@@ -92,7 +92,7 @@ class Main {
         admin.addStudent(new clubMember("Ana", "Sophomore", "Chess Club", 101));
         chess.addMember(admin.findStudent(101));
         admin.assignOfficer(chess, 101, "President");
-        clubOfficer ana = chess.officers[0];
+        clubOfficer ana = chess.getOfficers()[0];
 
         ana.addMember(chess, new clubMember("Ben", "Junior", "Chess Club", 102));
         ClubMeeting m = ana.scheduleMeeting(chess, "Weekly Meeting", "2026-12-07", "Student Center 210");
