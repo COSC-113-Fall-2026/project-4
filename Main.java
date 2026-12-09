@@ -1,6 +1,22 @@
+import java.util.scanner;
 public class Main {
 
      public static void main(String[] args) throws InterruptedException {
+
+          //declare variables
+          Scanner scanner = new scanner(System.in);
+          double balance;
+          boolean isRunning = true;
+          int choice;
+
+          System.out.println("******************");
+          System.out.println("University Clubs");
+          System.out.println("1. 
+          
+          
+          //display menu
+          
+          //get and process user choice
 
         // Create system administrator
         systemAdmin admin = new systemAdmin("Admin", "All Clubs", 1001);
