@@ -1,6 +1,6 @@
 class Main {
 
-     static void main(String[] args) throws InterruptedException {
+     public static void main(String[] args) throws InterruptedException {
 
         // Create system administrator
         systemAdmin admin = new systemAdmin("Admin", "All Clubs", 1001);
