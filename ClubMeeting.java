@@ -15,8 +15,12 @@ public abstract class ClubMeeting {
         this(meetingName, date, "TBA");
     }
 
-    public ClubMeeting(String meetingName, String date, String tba) {
+    public ClubMeeting(String meetingName, String date, String location) {
+        this.meetingName = meetingName;
+            this.date = date;
+            this.location = location;
     }
+    
     public static class generalMeeting extends ClubMeeting {
         public generalMeeting(String meetingName, String date, String location) {
             super(meetingName, date, location);
@@ -66,7 +70,6 @@ public abstract class ClubMeeting {
     public void generateReport() {
         System.out.println("===== Meeting Report: " + meetingName + " =====");
         System.out.println("Date: " + date);
-        String location = "";
         System.out.println("Location: " + location);
         System.out.println("Attendance (" + attendees.size() + "):");
         for (clubMember m : attendees) {
@@ -294,15 +297,6 @@ class facultyMentor {
     }
 }
 
-abstract class meeting {
-    String meetingName;
-    String date;
-    ArrayList<clubMember> attendees = new ArrayList<>();
-
-    public meeting(String meetingName, String date) {
-        this.meetingName = meetingName;
-        this.date = date;
-    }
 
     public void recordAttendance(clubMember member) {
         if (attendees.contains(member)) {
