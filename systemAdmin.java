@@ -61,21 +61,29 @@ public class systemAdmin {
             return;
         }
         for (clubOfficer o : club.officers) {
-            if (o.ID == studentId) {
-                System.out.println(m.name + " is already an officer.");
-                return;
-            }
+        if (o != null && o.ID == studentId) {
+            System.out.println(m.name + " is already an officer.");
+            return;
         }
-        clubOfficer clubOfficer = new clubOfficer(m.name, m.year, club.clubName, m.ID, position);
-        club.members.remove(m);      // replace the plain member with the officer
-        club.addMember(clubOfficer);
-        club.officers.wait();
+    } clubOfficer newOfficer = new clubOfficer(m.name, m.year, club.clubName, m.ID, position);
+    club.members.remove(m);      // replace the plain member with the officer
+    club.addMember(newOfficer);
+    
+        for (int i = 0; i < club.officers.length; i++) {
+        if (club.officers[i] == null) {
+            club.officers[i] = newOfficer;
+            break;
+        }
     }
+}
 
     clubMember findStudent(int studentId) {
-
-        return null;
+    for (clubMember s : students) {
+        if (s.ID == studentId) return s;
     }
+    return null;
+}
+
     public void assignMentor(Clubs club, int facultyId) {
         facultyMentor f = findFaculty(facultyId);
         if (f == null) {
@@ -91,6 +99,8 @@ public class systemAdmin {
         }
     }
 
-    public void addStudent(clubMember clubMember) {
-    }
+    public void addStudent(clubMember student) {
+    
+    students.add(student);
+}
 }
