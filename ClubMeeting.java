@@ -106,15 +106,18 @@ class clubOfficer extends clubMember{
 
     }
 
-    private boolean isOfficerOf(Clubs club) {
-        if (club == null || !Boolean.parseBoolean(Arrays.toString(club.officers))) {
-            System.out.println("Invalid: you are not an officer of "
-                    + (club == null ? "that club" : club.clubName) + ".");
-            return false;
+   private boolean isOfficerOf(Clubs club) {
+    if (club != null) {
+        for (clubOfficer o : club.officers) {
+            if (o != null && o.ID == this.ID) {
+                return true;
+            }
         }
-        return true;
     }
-
+    System.out.println("Invalid: you are not an officer of "
+            + (club == null ? "that club" : club.clubName) + ".");
+    return false;
+}
     private boolean ownsMeeting(Clubs club, ClubMeeting meeting) {
         if (meeting == null || !club.meetings.contains(meeting)) {
             System.out.println("Invalid: that meeting does not belong to " + club.clubName + ".");
