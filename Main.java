@@ -1,24 +1,9 @@
-import java.util.scanner;
+import java.util.Scanner;
+
 public class Main {
 
-     public static void main(String[] args) throws InterruptedException {
+    public static void main(String[] args) throws InterruptedException {
 
-          //declare variables
-          Scanner scanner = new scanner(System.in);
-          double balance;
-          boolean isRunning = true;
-          int choice;
-
-          System.out.println("******************");
-          System.out.println("University Clubs");
-          System.out.println("1. 
-          
-          
-          //display menu
-          
-          //get and process user choice
-
-        // Create system administrator
         systemAdmin admin = new systemAdmin("Admin", "All Clubs", 1001);
 
         // Load students from file
@@ -78,13 +63,163 @@ public class Main {
         for (clubMember s : admin.students) {
             System.out.println(s.name + " | " + s.year + " | " + s.ID);
         }
+
         //testClubs();
-        testMeetings();
+        //testMeetings();
         //testSystemAdmin();
         //testOfficer();
-        testMentor();
-        testElection();
+        //testMentor();
+        //testElection();
+
+        runMenu(admin);
     }
+
+    // ===================== MENU =====================
+
+    static void runMenu(systemAdmin admin) {
+        Scanner in = new Scanner(System.in);
+        boolean running = true;
+
+        while (running) {
+            System.out.println("\n===== MENU =====");
+            System.out.println("1. Join a club");
+            System.out.println("2. Add faculty");
+            System.out.println("3. Remove a member");
+            System.out.println("4. Exit");
+            System.out.print("Choose an option: ");
+
+            String choice = in.nextLine().trim();
+
+            switch (choice) {
+                case "1":
+                    joinClub(admin, in);
+                    break;
+                case "2":
+                    addFaculty(admin, in);
+                    break;
+                case "3":
+                    removeMember(admin, in);
+                    break;
+                case "4":
+                    running = false;
+                    System.out.println("Goodbye.");
+                    break;
+                default:
+                    System.out.println("Invalid option. Enter 1, 2, 3, or 4.");
+            }
+        }
+    }
+
+    static void joinClub(systemAdmin admin, Scanner in) {
+        int studentId = readInt(in, "Enter student ID: ");
+        clubMember student = admin.findStudent(studentId);
+        if (student == null) {
+            System.out.println("Student not found.");
+            return;
+        }
+
+        System.out.print("Enter club name: ");
+        Clubs club = findClub(admin, in.nextLine().trim());
+        if (club == null) {
+            System.out.println("Club not found.");
+            return;
+        }
+
+        for (clubMember m : club.members) {
+            if (m.ID == studentId) {
+                System.out.println(student.name + " is already in " + club.clubName + ".");
+                return;
+            }
+        }
+
+        club.addMember(student);
+        System.out.println(student.name + " joined " + club.clubName + ".");
+    }
+
+    static void addFaculty(systemAdmin admin, Scanner in) {
+        int id = readInt(in, "Enter faculty ID: ");
+        if (admin.findFaculty(id) != null) {
+            System.out.println("A faculty member with that ID already exists.");
+            return;
+        }
+
+        System.out.print("Enter faculty name: ");
+        String name = in.nextLine().trim();
+        System.out.print("Enter department: ");
+        String department = in.nextLine().trim();
+
+        if (name.isEmpty() || department.isEmpty()) {
+            System.out.println("Name and department cannot be blank.");
+            return;
+        }
+
+        admin.addFaculty(new facultyMentor(name, department, id));
+        System.out.println("Added " + name + ".");
+    }
+
+    static void removeMember(systemAdmin admin, Scanner in) {
+        System.out.print("Enter club name: ");
+        Clubs club = findClub(admin, in.nextLine().trim());
+        if (club == null) {
+            System.out.println("Club not found.");
+            return;
+        }
+
+        int studentId = readInt(in, "Enter student ID to remove: ");
+        if (club.removeMember(studentId)) {
+            System.out.println("Member removed from " + club.clubName + ".");
+        } else {
+            System.out.println("No member with that ID in " + club.clubName + ".");
+        }
+    }
+
+    // Finds a club by name, ignoring upper/lower case
+    static Clubs findClub(systemAdmin admin, String name) {
+        for (Clubs c : admin.clubs) {
+            if (c.clubName.equalsIgnoreCase(name)) return c;
+        }
+        return null;
+    }
+
+    // Keeps asking until the user types a whole number
+    static int readInt(Scanner in, String prompt) {
+        while (true) {
+            System.out.print(prompt);
+            try {
+                return Integer.parseInt(in.nextLine().trim());
+            } catch (NumberFormatException e) {
+                System.out.println("Please enter a number.");
+            }
+        }
+    }
+
+    // ===================== FILE LOADING =====================
+
+    public static void loadStudents(systemAdmin admin, String filename) {
+
+        FileInput file = new FileInput(filename);
+
+        String[] names = file.Members();
+        String[] years = file.Years();
+        String[] IDs = file.IDs();
+
+        for (int i = 0; i < names.length; i++) {
+            try {
+                int studentID = Integer.parseInt(IDs[i]);
+                clubMember student = new clubMember(names[i], years[i], "Unassigned", studentID);
+
+                admin.addStudent(student);
+
+                System.out.println("Loaded student: " + student.name + " | " + student.year + " | " + student.ID);
+
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid student ID: " + IDs[i]);
+            }
+        }
+    }
+
+    // ===================== TESTS (unchanged) =====================
+
     static void testMeetings() {
         System.out.println("\n##### Meetings #####");
         ClubMeeting.generalMeeting meeting = new ClubMeeting.generalMeeting("Weekly Meeting", "2026-12-07", "Student Center 210");
@@ -100,6 +235,7 @@ public class Main {
         meeting.actionItems.add("Ana: book the room.");
         meeting.generateReport();
     }
+
     static void testOfficer() throws InterruptedException {
         System.out.println("\n##### Officer #####");
         systemAdmin admin = new systemAdmin("Admin", "All Clubs", 1);
@@ -120,6 +256,7 @@ public class Main {
         ana.addActionItem(chess, m, "Ben: book the room.");
         ana.generateReport(chess, m);
     }
+
     static void testMentor() {
         System.out.println("\n##### Mentor #####");
         systemAdmin admin = new systemAdmin("Admin", "All Clubs", 1);
@@ -144,28 +281,6 @@ public class Main {
         smith.reviewClub(esports);          // invalid: not assigned
     }
 
-    public static void loadStudents(systemAdmin admin, String filename) {
-
-        FileInput file = new FileInput(filename);
-
-        String[] names = file.Members();
-        String[] years = file.Years();
-        String[] IDs = file.IDs();
-
-        for (int i = 0; i < names.length; i++) {
-            try {
-                int studentID = Integer.parseInt(IDs[i]);
-                clubMember student = new clubMember(names[i], years[i], "Unassigned", studentID);
-
-                admin.addStudent(student);
-
-                System.out.println("Loaded student: " + student.name + " | " + student.year + " | " + student.ID);
-
-            } catch (NumberFormatException e) {
-                System.out.println("Invalid student ID: " + IDs[i]);
-            }
-        }
-    }
     static void testClubs() {
         System.out.println("\n##### Clubs #####");
         chessClub chess = new chessClub("Tuesdays 4pm", "Room 204");
@@ -176,6 +291,7 @@ public class Main {
                 "Guest talk", "Puzzle night", "Campus Chess Org"));
         chess.clubInfo();
     }
+
     static void testSystemAdmin() throws InterruptedException {
         System.out.println("\n##### System Admin #####");
         systemAdmin admin = new systemAdmin("Admin", "All Clubs", 1);
@@ -195,6 +311,7 @@ public class Main {
         admin.viewClubs();
         admin.viewFaculty();
     }
+
     static void testElection() {
         System.out.println("\n##### Election #####");
         chessClub chess = new chessClub("Tuesdays 4pm", "Room 204");
