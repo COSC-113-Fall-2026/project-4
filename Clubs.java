@@ -13,7 +13,6 @@ public class Clubs extends StudentClub {
         this.clubName = clubName;
         this.schedule = schedule;
         this.location = location;
-
     }
 
     public void clubInfo() {
@@ -26,7 +25,7 @@ public class Clubs extends StudentClub {
             System.out.println(" - " + m.name);
         }
     }
-    
+
     public void addMember(clubMember member) {
         members.add(member);
     }
@@ -45,10 +44,10 @@ public class Clubs extends StudentClub {
         }
         return false;
     }
-    for (clubOfficer o : club.officers) {
-    if (o != null && o.ID == studentId) {
+
+    public clubOfficer[] getOfficers() {
+        return officers;
     }
-}
 
     ArrayList<clubActivities> activities = new ArrayList<>();
     ArrayList<ClubMeeting> meetings = new ArrayList<>();
@@ -67,9 +66,7 @@ public class Clubs extends StudentClub {
                     + " | Recommendation: " + f.recommendation);
         }
     }
-
 }
-
 class chessClub extends Clubs {
     public chessClub(String schedule, String location){
         super("Chess Club", schedule, location);
