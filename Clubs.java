@@ -2,7 +2,7 @@ import java.util.ArrayList;
 
 public class Clubs extends StudentClub {
 
-    public clubOfficer[] officers;
+    public clubOfficer[] officers = new clubOficcer[10]
     String clubName;
     String schedule;
     String location;
@@ -45,6 +45,10 @@ public class Clubs extends StudentClub {
         }
         return false;
     }
+    for (clubOfficer o : club.officers) {
+    if (o != null && o.ID == studentId) {
+    }
+}
 
     ArrayList<clubActivities> activities = new ArrayList<>();
     ArrayList<ClubMeeting> meetings = new ArrayList<>();
