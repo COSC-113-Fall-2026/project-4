@@ -168,10 +168,10 @@ class clubOfficer extends clubMember{
                 return null;
             }
         }
-        meeting.generalMeeting meeting = new meeting.generalMeeting(meetingName, date, location);
-        club.addMeeting(meeting);
+        ClubMeeting.generalMeeting m = new ClubMeeting.generalMeeting(meetingName, date, location);
+        club.addMeeting(m);
         System.out.println("Scheduled " + meetingName + " on " + date + " at " + location + ".");
-        return meeting;
+        return m;
     }
 
 
