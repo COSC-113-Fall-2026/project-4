@@ -1,6 +1,10 @@
+import java.util.HashMap;
 import java.util.Scanner;
 
 public class Main {
+
+    // One election per club, so votes are kept between menu choices
+    static HashMap<Clubs, OfficerElection> elections = new HashMap<>();
 
     public static void main(String[] args) throws InterruptedException {
 
@@ -86,6 +90,7 @@ public class Main {
             System.out.println("2. Add faculty");
             System.out.println("3. Remove a member");
             System.out.println("4. Exit");
+            System.out.println("5. Vote for club president");
             System.out.print("Choose an option: ");
 
             String choice = in.nextLine().trim();
@@ -104,8 +109,11 @@ public class Main {
                     running = false;
                     System.out.println("See you soon.");
                     break;
+                case "5":
+                    voteForPresident(admin, in);
+                    break;
                 default:
-                    System.out.println("Invalid option. Enter 1, 2, 3, or 4.");
+                    System.out.println("Invalid option. Enter 1, 2, 3, 4, or 5.");
             }
         }
     }
@@ -173,163 +181,23 @@ public class Main {
         }
     }
 
-    // Finds a club by name, ignoring upper/lower case
-    static Clubs findClub(systemAdmin admin, String name) {
-        for (Clubs c : admin.clubs) {
-            if (c.clubName.equalsIgnoreCase(name)) return c;
+    static void voteForPresident(systemAdmin admin, Scanner in) {
+        System.out.print("Enter club name: ");
+        Clubs club = findClub(admin, in.nextLine().trim());
+        if (club == null) {
+            System.out.println("Club not found.");
+            return;
         }
-        return null;
-    }
 
-    // Keeps asking until the user types a whole number
-    static int readInt(Scanner in, String prompt) {
-        while (true) {
-            System.out.print(prompt);
-            try {
-                return Integer.parseInt(in.nextLine().trim());
-            } catch (NumberFormatException e) {
-                System.out.println("Please enter a number.");
+        // Create the club's election the first time someone votes
+        OfficerElection election = elections.get(club);
+        if (election == null) {
+            election = new OfficerElection(club);
+            for (clubMember m : club.members) {
+                election.addCandidate(String.valueOf(m.ID), "President");
             }
+            election.openVoting();
+            elections.put(club, election);
         }
-    }
 
-    // ===================== FILE LOADING =====================
-
-    public static void loadStudents(systemAdmin admin, String filename) {
-
-        FileInput file = new FileInput(filename);
-
-        String[] names = file.Members();
-        String[] years = file.Years();
-        String[] IDs = file.IDs();
-
-        for (int i = 0; i < names.length; i++) {
-            try {
-                int studentID = Integer.parseInt(IDs[i]);
-                clubMember student = new clubMember(names[i], years[i], "Unassigned", studentID);
-
-                admin.addStudent(student);
-
-                System.out.println("Loaded student: " + student.name + " | " + student.year + " | " + student.ID);
-
-            } catch (NumberFormatException e) {
-                System.out.println("Invalid student ID: " + IDs[i]);
-            }
-        }
-    }
-
-    // ===================== TESTS (unchanged) =====================
-
-    static void testMeetings() {
-        System.out.println("\n##### Meetings #####");
-        ClubMeeting.generalMeeting meeting = new ClubMeeting.generalMeeting("Weekly Meeting", "2026-12-07", "Student Center 210");
-        clubMember ana = new clubMember("Ana", "Sophomore", "Chess Club", 101);
-
-        meeting.agenda.add("Review tournament schedule");
-        meeting.printAgenda();
-        meeting.recordAttendance(ana);
-        meeting.recordAttendance(ana);      // duplicate message
-        meeting.recordAttendance(null);     // invalid message
-        meeting.discussionSummaries.add("Reviewed the schedule.");
-        meeting.decisions.add("Hold a beginner night.");
-        meeting.actionItems.add("Ana: book the room.");
-        meeting.generateReport();
-    }
-
-    static void testOfficer() throws InterruptedException {
-        System.out.println("\n##### Officer #####");
-        systemAdmin admin = new systemAdmin("Admin", "All Clubs", 1);
-        chessClub chess = new chessClub("Tuesdays 4pm", "Room 204");
-        admin.createClub(chess);
-        admin.addStudent(new clubMember("Ana", "Sophomore", "Chess Club", 101));
-        chess.addMember(admin.findStudent(101));
-        admin.assignOfficer(chess, 101, "President");
-        clubOfficer ana = chess.getOfficers()[0];
-
-        ana.addMember(chess, new clubMember("Ben", "Junior", "Chess Club", 102));
-        ClubMeeting m = ana.scheduleMeeting(chess, "Weekly Meeting", "2026-12-07", "Student Center 210");
-        ana.addAgendaItem(chess, m, "Plan beginner night");
-        ana.recordAttendance(chess, m, 101);
-        ana.recordAttendance(chess, m, 102);
-        ana.addDiscussionSummary(chess, m, "Discussed beginner night.");
-        ana.addDecision(chess, m, "Hold it on Jan 14.");
-        ana.addActionItem(chess, m, "Ben: book the room.");
-        ana.generateReport(chess, m);
-    }
-
-    static void testMentor() {
-        System.out.println("\n##### Mentor #####");
-        systemAdmin admin = new systemAdmin("Admin", "All Clubs", 1);
-        chessClub chess = new chessClub("Tuesdays 4pm", "Room 204");
-        esportsClub esports = new esportsClub("Fridays 3pm", "Lab 110");
-        admin.createClub(chess);
-        admin.createClub(esports);
-
-        facultyMentor smith = new facultyMentor("Dr. Smith", "Computer Science", 501);
-        admin.addFaculty(smith);
-        admin.assignMentor(chess, 501);
-
-        ClubMeeting.generalMeeting meeting = new ClubMeeting.generalMeeting("Weekly Meeting", "2026-12-07", "Room 204");
-        meeting.recordAttendance(new clubMember("Ana", "Sophomore", "Chess Club", 101));
-        chess.addMeeting(meeting);
-
-        smith.viewAssignedClubs();
-        smith.reviewClub(chess);
-        smith.viewMeetingReports(chess);
-        smith.provideFeedback(chess, "Good turnout.", "Add a beginner session.");
-        chess.viewFeedback();
-        smith.reviewClub(esports);          // invalid: not assigned
-    }
-
-    static void testClubs() {
-        System.out.println("\n##### Clubs #####");
-        chessClub chess = new chessClub("Tuesdays 4pm", "Room 204");
-        chess.addMember(new clubMember("Ana", "Sophomore", "Chess Club", 101));
-        chess.addMember(new clubMember("Ben", "Junior", "Chess Club", 102));
-        chess.removeMember(102);
-        chess.addActivity(new clubActivities("Intro to openings", "Tournament prep",
-                "Guest talk", "Puzzle night", "Campus Chess Org"));
-        chess.clubInfo();
-    }
-
-    static void testSystemAdmin() throws InterruptedException {
-        System.out.println("\n##### System Admin #####");
-        systemAdmin admin = new systemAdmin("Admin", "All Clubs", 1);
-        chessClub chess = new chessClub("Tuesdays 4pm", "Room 204");
-        esportsClub esports = new esportsClub("Fridays 3pm", "Lab 110");
-        admin.createClub(chess);
-        admin.createClub(esports);
-
-        admin.addStudent(new clubMember("Ana", "Sophomore", "Chess Club", 101));
-        chess.addMember(admin.findStudent(101));
-        admin.assignOfficer(chess, 101, "President");
-
-        admin.addFaculty(new facultyMentor("Dr. Smith", "Computer Science", 501));
-        admin.assignMentor(chess, 501);
-        admin.assignMentor(esports, 501);   // same mentor, two clubs
-
-        admin.viewClubs();
-        admin.viewFaculty();
-    }
-
-    static void testElection() {
-        System.out.println("\n##### Election #####");
-        chessClub chess = new chessClub("Tuesdays 4pm", "Room 204");
-        chess.addMember(new clubMember("Ana", "Sophomore", "Chess Club", 101));
-        chess.addMember(new clubMember("Ben", "Junior", "Chess Club", 102));
-        chess.addMember(new clubMember("Cy", "Freshman", "Chess Club", 103));
-
-        OfficerElection election = new OfficerElection(chess);
-        election.addCandidate("101", "President");
-        election.addCandidate("102", "President");
-        election.addCandidate("999", "President");      // invalid
-
-        election.openVoting();
-        election.castVote("101", "President", "102");
-        election.castVote("102", "President", "102");
-        election.castVote("103", "President", "101");
-        election.castVote("103", "President", "101");   // invalid: already voted
-        election.closeVoting();
-        election.printResults();
-    }
-}
+        int voterId
