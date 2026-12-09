@@ -6,9 +6,9 @@ import java.util.Arrays;
 
 public class FileInput {
 
-    private static String[] name;
-    private static String[] year;
-    private static String[] ID;
+    private String[] name;
+    private String[] year;
+    private String[] ID;
 
     public FileInput(String doc) {
 
@@ -51,15 +51,9 @@ public class FileInput {
             while (scann.hasNextLine()) {
 
                 String line = scann.nextLine().trim();
-                System.out.println("Reading line: [" + line + "]");
-
                 String[] properties = line.split("\\s+");
 
-                System.out.println("First value: " + properties[0]);
-                System.out.println("Second value: " + properties[1]);
-                System.out.println("Last value: " + properties[properties.length - 1]);
-
-                if (properties.length >= 3) {
+                if (!line.isEmpty() && properties.length >= 3) {
 
                     // Everything before the last two fields is the name
                     name[count] = String.join(" ",
@@ -81,7 +75,6 @@ public class FileInput {
             throw new RuntimeException(e);
         }
     }
-
 
     public String[] Members() {
         return name;
