@@ -90,7 +90,6 @@ class animeClub extends Clubs {
         super("Anime Club", schedule, location);
     }
 }
-}
 
 class clubActivities {
     String devWorkshops;
