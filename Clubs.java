@@ -89,6 +89,9 @@ class animeClub extends Clubs {
         super("Anime Club", schedule, location);
     }
 }
+public clubOfficer[] getOfficers() {
+    return officers;
+}
 
 class clubActivities {
     String devWorkshops;
