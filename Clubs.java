@@ -2,7 +2,7 @@ import java.util.ArrayList;
 
 public class Clubs extends StudentClub {
 
-    public clubOfficer[] officers = new clubOficcer[10]
+    public clubOfficer[] officers = new clubOfficer[10];
     String clubName;
     String schedule;
     String location;
