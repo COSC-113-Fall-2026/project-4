@@ -296,25 +296,3 @@ class facultyMentor {
         System.out.println("Feedback saved.");
     }
 }
-
-
-    public void recordAttendance(clubMember member) {
-        if (attendees.contains(member)) {
-            System.out.println(member.name + " is already recorded.");
-        } else {
-            attendees.add(member);
-        }
-    }
-    public void printAttendance(){
-        System.out.println("Attendance for " + meetingName + " (" + date + "):");
-        for (clubMember m : attendees) {
-            System.out.println(" - " + m.name + " (ID " + m.ID + ")");
-        }
-        System.out.println("Total: " + attendees.size());
-    }
-    static class generalMeeting extends ClubMeeting {
-        public generalMeeting(String meetingName, String date, String location){
-            super(meetingName, date, location);
-        }
-    }
-}
