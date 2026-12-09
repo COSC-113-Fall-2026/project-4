@@ -102,7 +102,7 @@ public class Main {
                     break;
                 case "4":
                     running = false;
-                    System.out.println("Goodbye.");
+                    System.out.println("See you soon.");
                     break;
                 default:
                     System.out.println("Invalid option. Enter 1, 2, 3, or 4.");
@@ -133,7 +133,7 @@ public class Main {
         }
 
         club.addMember(student);
-        System.out.println(student.name + " joined " + club.clubName + ".");
+        System.out.println("Club joined.");
     }
 
     static void addFaculty(systemAdmin admin, Scanner in) {
@@ -154,7 +154,7 @@ public class Main {
         }
 
         admin.addFaculty(new facultyMentor(name, department, id));
-        System.out.println("Added " + name + ".");
+        System.out.println("Faculty added.");
     }
 
     static void removeMember(systemAdmin admin, Scanner in) {
@@ -167,7 +167,7 @@ public class Main {
 
         int studentId = readInt(in, "Enter student ID to remove: ");
         if (club.removeMember(studentId)) {
-            System.out.println("Member removed from " + club.clubName + ".");
+            System.out.println("Student " + studentId + " removed.");
         } else {
             System.out.println("No member with that ID in " + club.clubName + ".");
         }
