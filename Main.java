@@ -200,4 +200,60 @@ public class Main {
             elections.put(club, election);
         }
 
-        int voterId
+int voterId = readInt(in, "Enter your student ID: ");
+        int candidateId = readInt(in, "Enter the ID of the student you are voting for: ");
+        System.out.print("Enter that student's name: ");
+        String candidateName = in.nextLine().trim();
+
+        clubMember candidate = admin.findStudent(candidateId);
+        if (candidate == null || !candidate.name.equalsIgnoreCase(candidateName)) {
+            System.out.println("That ID and name do not match a student.");
+            return;
+        }
+
+        election.castVote(String.valueOf(voterId), "President", String.valueOf(candidateId));
+    }
+
+    // Finds a club by name, ignoring upper/lower case
+    static Clubs findClub(systemAdmin admin, String name) {
+        for (Clubs c : admin.clubs) {
+            if (c.clubName.equalsIgnoreCase(name)) return c;
+        }
+        return null;
+    }
+
+    // Keeps asking until the user types a whole number
+    static int readInt(Scanner in, String prompt) {
+        while (true) {
+            System.out.print(prompt);
+            try {
+                return Integer.parseInt(in.nextLine().trim());
+            } catch (NumberFormatException e) {
+                System.out.println("Please enter a number.");
+            }
+        }
+    }
+
+    public static void loadStudents(systemAdmin admin, String filename) {
+
+        FileInput file = new FileInput(filename);
+
+        String[] names = file.Members();
+        String[] years = file.Years();
+        String[] IDs = file.IDs();
+
+        for (int i = 0; i < names.length; i++) {
+            try {
+                int studentID = Integer.parseInt(IDs[i]);
+                clubMember student = new clubMember(names[i], years[i], "Unassigned", studentID);
+
+                admin.addStudent(student);
+
+                System.out.println("Loaded student: " + student.name + " | " + student.year + " | " + student.ID);
+
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid student ID: " + IDs[i]);
+            }
+        }
+    }
+}
